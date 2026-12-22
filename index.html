@@ -215,76 +215,235 @@ body{
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
 }
+/* ============================================================
+   8. LETTER, CHALLENGE, WHEEL & FINAL CHOICE
+   ============================================================ */
+[hidden]{ display:none !important; }
+button:disabled{ cursor:not-allowed; }
+.btn-primary:disabled{ opacity:.5; box-shadow:none; transform:none; }
+button:focus-visible, textarea:focus-visible{ outline:3px solid var(--rose-deep); outline-offset:4px; }
+.next-btn{ margin-top:24px; }
+.small-note{ font-size:.8rem; line-height:1.65; color:var(--ink-soft); max-width:27rem; margin:18px auto 0; }
+.envelope{ position:relative; width:210px; height:146px; margin:22px auto 28px; border:0; border-radius:12px; background:#ffccd9; cursor:pointer; box-shadow:0 20px 35px -15px #d88ca2; perspective:800px; }
+.envelope-paper{ position:absolute; inset:9px 12px 5px; display:grid; place-items:center; font-family:'Cormorant Garamond',Georgia,serif; font-size:1.3rem; color:var(--rose-deep); background:#fffaf5; border:1px solid var(--gold-light); border-radius:8px; transition:transform .65s ease; }
+.envelope-front{ position:absolute; inset:0; background:linear-gradient(135deg,#ffdce7,#ffb4cc); clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%); border-radius:12px; }
+.envelope-flap{ position:absolute; inset:0 0 38%; background:linear-gradient(140deg,#ffe6ed,#ffbdd3); clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; transition:transform .6s ease; }
+.envelope-seal{ position:absolute; top:49%; left:50%; transform:translate(-50%,-50%); width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:linear-gradient(145deg,#e99aab,#bd4d67); color:white; box-shadow:0 4px 10px #b55b7455; transition:opacity .2s; }
+.envelope.open .envelope-flap{ transform:rotateX(180deg); }
+.envelope.open .envelope-paper{ transform:translateY(-32px); }
+.envelope.open .envelope-seal{ opacity:0; }
+.letter-content{ max-width:430px; padding:20px 22px; border:1px solid #d9a86c55; border-radius:22px; background:#fffaf5dc; box-shadow:0 18px 40px -25px #b95b79; font-size:.95rem; line-height:1.65; animation:fadeUp .6s both; }
+.letter-content p:first-child{ margin-top:0; }
+.letter-content .btn-primary{ margin-top:6px; }
+.gift-box{ background:linear-gradient(152deg,var(--wrap-light,#ffd9e5),var(--wrap-dark,#ffa5c0)); }
+.gift-lid{ background:linear-gradient(150deg,var(--lid-light,#fae2c2),var(--lid-dark,#e0b076)); }
+.gift-pattern{ position:absolute; inset:0; border-radius:14px; background:var(--pattern,none); opacity:.35; pointer-events:none; }
+.quiz-options,.preference-options{ display:grid; gap:10px; margin-top:16px; }
+.option-btn{ width:100%; padding:13px 14px; border:1px solid #e9b6c5; background:#fffdfb; border-radius:14px; color:var(--ink); font:inherit; font-weight:600; cursor:pointer; transition:background .2s,transform .2s; }
+.option-btn:hover:not(:disabled){ background:#ffe8f0; transform:translateY(-2px); }
+.option-btn.selected,.option-btn[aria-pressed="true"]{ background:#ffe0eb; border-color:var(--rose-deep); color:var(--rose-deep); }
+.wheel-wrap{ position:relative; width:min(76vw,320px); aspect-ratio:1; margin:35px auto 30px; }
+.wheel{ width:100%; height:100%; border:7px solid var(--gold-light); border-radius:50%; box-shadow:0 12px 35px #bf64894d,inset 0 0 0 2px white; position:relative; transition:transform 3.2s cubic-bezier(.12,.72,.12,1); }
+.wheel-label{ position:absolute; left:50%; top:50%; font-weight:700; color:var(--ink); transform:translate(-50%,-50%) rotate(var(--angle)) translateY(var(--distance)) rotate(var(--counter)); font-size:1.15rem; }
+.wheel-pointer{ position:absolute; left:50%; top:-13px; transform:translateX(-50%); width:30px; height:44px; background:linear-gradient(#f3cf9e,#b97741); clip-path:polygon(0 0,100% 0,50% 100%); z-index:3; }
+.wheel-hub{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:57px; height:57px; border:4px solid var(--gold-light); background:#fff8f3; border-radius:50%; display:grid; place-items:center; color:var(--rose-deep); font-size:2rem; box-shadow:0 3px 12px #a66a7c44; }
+.choice-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; width:100%; max-width:560px; }
+.choice-card{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:186px; border:1px solid #e6b8c7; border-radius:22px; padding:20px 12px; background:#fffdfb; color:var(--rose-deep); font:inherit; cursor:pointer; box-shadow:0 12px 24px -16px #bd648c; transition:transform .2s,background .2s; }
+.choice-card:hover{ transform:translateY(-3px); }
+.choice-card[aria-pressed="true"]{ border:2px solid var(--rose-deep); background:#ffe7f0; padding:19px 11px; }
+.choice-card .choice-icon{ font-size:2.6rem; }
+.choice-card strong{ font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(1.1rem,4.7vw,1.45rem); line-height:1.2; }
+.choice-card small{ color:var(--ink-soft); font-size:.72rem; }
+.preference-card{ width:100%; max-width:520px; margin:18px auto 0; padding:22px; border-radius:20px; background:#fffaf5d9; border:1px solid #d9a86c55; }
+.preference-card .win-title{ margin-bottom:8px; }
+.preference-card .password-input{ resize:vertical; min-height:80px; margin:8px 0 0; }
+.field-label{ display:block; text-align:left; font-size:.83rem; font-weight:700; color:var(--ink-soft); margin-top:14px; }
+.final-preference{ color:var(--ink-soft); font-size:.9rem; white-space:pre-wrap; overflow-wrap:anywhere; margin:10px 0 0; }
+.final-preference:empty{ display:none; }
+#screenChoose{ justify-content:flex-start; padding-top:30px; }
+@media(max-width:360px){ .choice-grid{ gap:9px; } .choice-card{ min-height:170px; } .btn-primary{ padding:15px 24px; } }
+@media(prefers-reduced-motion:reduce){ .envelope-paper,.envelope-flap,.wheel{ transition-duration:.001ms !important; } }
+
+/* ============================================================
+   9. SOUND CONTROLS, TAP HINT & MOBILE POLISH
+   ============================================================ */
+body{ min-height:100vh; min-height:100dvh; }
+.screen{ min-height:100vh; min-height:100dvh; padding-top:calc(68px + env(safe-area-inset-top,0px)); padding-left:max(20px,env(safe-area-inset-left,0px)); padding-right:max(20px,env(safe-area-inset-right,0px)); }
+#screenChoose{ padding-top:calc(70px + env(safe-area-inset-top,0px)); }
+.sound-toggle{ position:fixed; z-index:30; top:calc(12px + env(safe-area-inset-top,0px)); right:calc(12px + env(safe-area-inset-right,0px)); display:flex; align-items:center; gap:7px; min-height:44px; padding:9px 13px; border:1px solid #d9a86c88; border-radius:999px; background:#fffaf5f5; color:#a34b62; font:700 .78rem 'Quicksand',system-ui,sans-serif; box-shadow:0 5px 18px #b95b7922; cursor:pointer; }
+.sound-toggle svg{ width:19px; height:19px; flex:none; }
+.letter-tap-area{ position:relative; width:min(100%,300px); display:flex; align-items:center; flex-direction:column; }
+.letter-hint{ display:flex; align-items:center; flex-direction:column; gap:0; padding:4px 18px 0; border:0; background:transparent; color:#a34b62; font:700 .95rem 'Quicksand',system-ui,sans-serif; cursor:pointer; min-height:48px; }
+.letter-hint span{ padding:7px 14px; background:#fffaf5; border:1px solid #d9a86c88; border-radius:999px; box-shadow:0 5px 15px #b95b791a; }
+.letter-hint svg{ width:42px; height:41px; overflow:visible; animation:hintBounce 1.6s ease-in-out infinite; }
+@keyframes hintBounce{ 0%,100%{transform:translateY(-2px)} 50%{transform:translateY(5px)} }
+.letter-tap-area .envelope{ margin:4px auto 22px; flex:none; }
+.letter-tap-area.opened .envelope{ margin-top:22px; }
+.letter-content{ width:100%; overflow-wrap:anywhere; }
+button{ touch-action:manipulation; }
+.btn-primary,.btn-secondary,.btn-download,.option-btn{ min-height:46px; max-width:100%; }
+.password-input{ font-size:16px; }
+.wheel-wrap{ --label-distance:calc(-1 * min(25vw,105px)); }
+.wheel-label{ --distance:var(--label-distance) !important; }
+.choice-card strong{ overflow-wrap:anywhere; }
+@media (max-width:539px){
+  body{ background-attachment:scroll; }
+  .screen{ padding:calc(65px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px)); }
+  #screenChoose{ padding-top:calc(65px + env(safe-area-inset-top,0px)); }
+  .title{ font-size:clamp(1.95rem,8.8vw,2.8rem); margin-bottom:12px; }
+  .subtitle{ font-size:.93rem; margin-bottom:20px; }
+  .eyebrow{ letter-spacing:.19em; margin-bottom:10px; }
+  .gift-grid{ gap:12px; max-width:350px; }
+  .gift{ flex-basis:calc((100% - 24px)/3); max-width:88px; }
+  .gift-bow{ transform:translateX(-50%) scale(.86); }
+  .game-header{ margin-bottom:22px; }
+  .win-card{ padding:32px 20px 26px; }
+  .choice-card{ min-height:160px; padding:15px 9px; }
+  .choice-card[aria-pressed="true"]{ padding:14px 8px; }
+  .choice-grid{ gap:10px; }
+  .preference-card{ padding:16px; }
+  .btn-primary{ padding:14px 26px; }
+  .wheel-wrap{ width:min(76vw,290px); margin:27px auto 22px; --label-distance:calc(-1 * min(25vw,96px)); }
+  .notification-status{ overflow-wrap:anywhere; }
+  #screenWelcome:has(.letter-tap-area.opened){ justify-content:flex-start; }
+}
+@media (max-width:360px){ .gift{ max-width:76px; } .choice-card{ min-height:148px; } .win-card{ padding:30px 17px 24px; } }
+@media (max-height:600px) and (max-width:539px){
+  .screen{ justify-content:flex-start; }
+  .gift{ max-width:73px; }
+  .game-header{ margin-bottom:17px; }
+  .wheel-wrap{ width:min(62vw,240px); --label-distance:calc(-1 * min(20vw,77px)); }
+  .letter-tap-area .envelope{ width:180px; height:124px; }
+}
+@media (hover:none){ .gift:hover .gift-box,.choice-card:hover,.option-btn:hover:not(:disabled),.btn-primary:hover,.btn-secondary:hover,.btn-download:hover{ transform:none; } }
+@media (prefers-reduced-motion:reduce){ .letter-hint svg{ animation:none; } .hearts-bg{ display:none; } }
+
 </style>
 </head>
-
 <body>
-
 <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
+<button class="sound-toggle" id="soundToggle" type="button" aria-label="Mute music and sound effects" aria-pressed="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><g id="soundWaves"><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></g><path id="soundSlash" d="m16 9 5 6m0-6-5 6" style="display:none"/></svg>
+  <span id="soundLabel">Sound on</span>
+</button>
 
-<!-- SCREEN 1 — WELCOME -->
+<!-- SCREEN 1 — SEALED LETTER -->
 <section class="screen active" id="screenWelcome">
-  <div class="crown-heart">💗</div>
-  <p class="eyebrow">For someone very special</p>
+  <p class="eyebrow">A little something for someone special</p>
+  <div class="letter-tap-area" id="letterTapArea">
+    <button class="letter-hint" id="letterHint" type="button" aria-label="Tap here to open your letter"><span>Tap here, Madam Ji! ♡</span><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3C32 5 31 19 21 34M12 25l9 10 10-7"/><path d="M4 10l-2-3m35 6 3-3" stroke="#d9a86c"/></svg></button>
+  <button class="envelope" id="openLetterBtn" type="button" aria-label="Open your secret letter"><span class="envelope-paper">For you, Madam Ji ♡</span><span class="envelope-front"></span><span class="envelope-flap"></span><span class="envelope-seal">♥</span></button>
+  </div>
   <h1 class="title">A Special Surprise<br><span>Just For You!</span> ❤️</h1>
-  <p class="subtitle">Ten pretty boxes, one tap, and one lovely gift waiting to be discovered. (Or maybe two...)</p>
-  <button class="btn-primary" id="startBtn" type="button">Start Game <span>❤</span></button>
+  <p class="subtitle" id="welcomeText">A little letter is waiting for you. Tap the envelope to open it! 🎵</p>
+  <div id="letterContent" class="letter-content" hidden>
+    <p>Madam Ji, distance can't stop me from making you smile (or annoying you). 😂</p>
+    <p>Two little chances, two mystery gifts, but only <strong>one gift to keep</strong>. You get to decide which one comes your way!</p>
+    <p>Ready? Your surprise is waiting. 💗</p>
+    <button class="btn-primary" id="startBtn" type="button">Start Game ❤</button>
+  </div>
 </section>
 
-<!-- SCREEN 2 — THE GAME -->
+<!-- SCREEN 2 — MYSTERY BOXES -->
 <section class="screen" id="screenGame">
   <header class="game-header">
-    <div class="round-badge" id="roundBadge">Round 1 of 2</div>
-    <h2 class="game-title" id="gameTitle">Tap the one that calls to you</h2>
-    <p class="game-sub" id="gameSub">Close your eyes for a second, then follow your heart.</p>
+    <div class="round-badge">Round 1 of 2</div>
+    <h2 class="game-title">Tap the one that calls to you</h2>
+    <p class="game-sub">Ten mystery boxes. Choose one and see your first gift option!</p>
   </header>
   <div class="gift-grid" id="giftGrid" role="group" aria-label="Choose a gift box"></div>
 </section>
 
-<!-- SCREEN 3 — THE WIN -->
+<!-- SCREEN 3 — FIRST / SECOND REVEAL -->
 <section class="screen" id="screenWin">
   <div class="win-card">
-    <div class="win-heart">💝</div>
-    <p class="win-kicker">Congratulations, beautiful</p>
-    <h2 class="win-title">You won…</h2>
+    <div class="win-heart" id="revealEmoji">💝</div>
+    <p class="win-kicker" id="revealKicker">Gift option 01</p>
+    <h2 class="win-title">Look what you found!</h2>
     <div class="win-gift-wrap"><p class="win-gift" id="winGift">—</p></div>
     <p class="win-msg" id="winMsg">—</p>
     <div class="win-footer"><span class="win-date" id="winDate">—</span></div>
   </div>
-  <p class="notification-status" id="notificationStatus" role="status"></p>
-  <button class="btn-download" id="downloadCouponBtn" type="button">Download your gift coupon</button>
-  <button class="btn-secondary" id="playAgainBtn" style="display:none;">Unlock your 2nd gift 🔒</button>
-  <p style="margin-top:26px; font-size:.8rem; letter-spacing:.05em; color:var(--rose-gold); opacity:.9;">Keep this card — it's your claim ticket 💌</p>
+  <button class="btn-primary next-btn" id="revealNextBtn" type="button">Unlock the next round ✨</button>
+  <p class="small-note">This is a gift option, not a claim yet. You'll choose one at the end.</p>
 </section>
 
-<!-- PASSWORD MODAL -->
-<div class="modal-overlay" id="passwordModal">
-  <div class="modal-card">
-    <h3 class="modal-title">Secret Password</h3>
-    <p class="modal-desc">Enter the password to unlock your <b>final</b> gift. <br><small style="font-size:.8em; opacity:.8;">(Hint: It's our special word)</small></p>
-    <input type="password" id="passwordInput" class="password-input" placeholder="Enter password..." autocomplete="off">
-    <div class="modal-actions">
-      <button class="btn-cancel" id="cancelPasswordBtn">Cancel</button>
-      <button class="btn-confirm" id="confirmPasswordBtn">Unlock</button>
-    </div>
-    <p class="error-text" id="passwordError">Incorrect password. Try again!</p>
+<!-- SCREEN 4 — FRIENDSHIP CHALLENGE -->
+<section class="screen" id="screenChallenge">
+  <div class="win-card challenge-card">
+    <div class="win-heart">🧩</div>
+    <p class="win-kicker">One tiny challenge</p>
+    <h2 class="win-title">The Friendship Test</h2>
+    <p class="win-msg" id="quizQuestion"></p>
+    <div class="quiz-options" id="quizOptions"></div>
+    <p id="quizFeedback" class="notification-status" role="status"></p>
   </div>
-</div>
+</section>
+
+<!-- SCREEN 5 — LUCKY WHEEL -->
+<section class="screen" id="screenWheel">
+  <div class="round-badge">Round 2 of 2</div>
+  <h2 class="game-title">A little spin of luck</h2>
+  <p class="game-sub">One last chance. The wheel holds the nine remaining gifts.</p>
+  <div class="wheel-wrap"><div class="wheel-pointer" aria-hidden="true"></div><div class="wheel" id="wheel" aria-hidden="true"></div><div class="wheel-hub" aria-hidden="true">♡</div></div>
+  <button class="btn-primary" id="spinBtn" type="button">Spin the wheel 🎡</button>
+  <p class="small-note">No repeats — your first gift is already safe.</p>
+</section>
+
+<!-- SCREEN 6 — CHOOSE ONE FINAL GIFT -->
+<section class="screen" id="screenChoose">
+  <div class="crown-heart">🎀</div>
+  <p class="eyebrow">Two options, one lovely gift</p>
+  <h2 class="title">Your Gift Collection</h2>
+  <p class="subtitle">Madam Ji, choose the <strong>one gift</strong> you would genuinely love to receive.</p>
+  <div class="choice-grid" id="choiceGrid" role="group" aria-label="Choose one of your two gift options"></div>
+  <div class="preference-card" id="preferenceCard" hidden>
+    <h3 class="win-title">Make it yours</h3>
+    <p class="game-sub">Tell me what style you like, if you want.</p>
+    <div id="preferenceOptions"></div>
+    <label for="giftNote" class="field-label">Colour, size or any other preference (optional)</label>
+    <textarea id="giftNote" class="password-input" rows="3" maxlength="160" placeholder="e.g. pastel pink, size M"></textarea>
+  </div>
+  <p class="small-note">Confirming sends your selected gift and optional preferences to me so I can order it for you. This choice cannot be changed on this page afterwards.</p>
+  <button class="btn-primary next-btn" id="confirmGiftBtn" type="button" disabled>Confirm my one gift 💝</button>
+</section>
+
+<!-- SCREEN 7 — FINAL COUPON / RETURN VISIT -->
+<section class="screen" id="screenFinal">
+  <div class="win-card">
+    <div class="win-heart">💝</div>
+    <p class="win-kicker" id="finalKicker">Your gift is confirmed</p>
+    <h2 class="win-title" id="finalTitle">It's officially yours!</h2>
+    <div class="win-gift-wrap"><p class="win-gift" id="finalGift">—</p><p class="final-preference" id="finalPreference"></p></div>
+    <p class="win-msg">A little reminder that you make ordinary days better. Hope this makes you smile, Madam Ji. 💗</p>
+    <div class="win-footer"><span class="win-date" id="finalDate">—</span></div>
+    <p class="small-note" id="claimCode"></p>
+  </div>
+  <p class="notification-status" id="notificationStatus" role="status"></p>
+  <button class="btn-secondary" id="retryNotificationBtn" type="button" hidden>Retry sending my choice</button>
+  <button class="btn-download" id="downloadCouponBtn" type="button">Download your gift coupon 💌</button>
+  <p class="small-note">You've already completed this game. No more rounds — one gift, just for you. ♡</p>
+</section>
+
+<!-- SCREEN 8 — STORAGE UNAVAILABLE -->
+<section class="screen" id="screenBlocked">
+  <div class="win-card"><div class="win-heart">💌</div><h2 class="win-title">A tiny hiccup</h2><p class="win-msg" id="blockedMessage">Your browser couldn't save the game safely. Please open the original link in the same browser with site storage enabled.</p></div>
+</section>
 
 <script>
 /* ================================================================
-   ⚙️  CONFIG
+   CONFIGURATION — edit the friendly quiz if you want a personal question.
+   The existing Worker receives the same four JSON fields as before.
    ================================================================ */
 const CONFIG = {
   HER_NAME: "Madam Ji",
-  
-  /* The secret password she needs to enter to play again */
-  SECRET_PASSWORD: "love", 
-  
-  /* Cloudflare Worker URL */
   CLOUDFLARE_WORKER_URL: "https://surprise-game-proxy.abhaysoni.workers.dev",
-
+  QUIZ: {
+    question: "What is a best friend's unofficial job? 😂",
+    options: ["Never annoy each other", "Make each other smile (and annoy each other a little)", "Act serious all the time"],
+    correct: 1
+  },
   GIFTS: [
     "Cute Pendant / Minimalist Necklace ✨",
     "Favorite Perfume / Fragrance 🌸",
@@ -296,38 +455,138 @@ const CONFIG = {
     "Pretty Western Dress 👗",
     "Beautiful Traditional Kurti 🌷",
     "Cute Soft Toy / Teddy Bear 🧸"
-]
+  ]
 };
-
-const SWEET_MESSAGES = [
-  "I hope this makes you smile even half as much as you make me smile. 💗",
-  "You deserve every good thing in the world — this is just the start. 🌷",
-  "Whatever you picked, the real prize is getting to spoil you. 🥰",
-  "Thank you for being my favourite person. This one's on me. 💌",
-  "Consider this a tiny reminder that you are so, so loved. ❤️"
+const GIFT_DETAILS = [
+  ["✨",["Silver tone","Gold tone","Rose gold tone"]],
+  ["🌸",["Floral","Vanilla / sweet","Fresh / citrus"]],
+  ["🍫",["Milk chocolate","Dark chocolate","Assorted chocolates"]],
+  ["💎",["Studs","Jhumkas","Hoops"]],
+  ["👕",["Oversized T-shirt","Hoodie"]],
+  ["👜",["Handbag","Tote bag","Sling bag"]],
+  ["💖",["Minimalist bracelet","Charm bracelet","Bangle"]],
+  ["👗",["Casual dress","Floral dress","Solid-colour dress"]],
+  ["🌷",["Printed kurti","Solid-colour kurti","Pastel kurti"]],
+  ["🧸",["Teddy bear","Panda","Cat"]]
 ];
-
+const SWEET_MESSAGES = [
+  "Madam Ji, aapki lottery lag gayi! 😂",
+  "Distance can't stop me from annoying you. 💕",
+  "A little gift for someone who makes ordinary days better. 🌷",
+  "Good friends deserve good gifts. Unfortunately, you're stuck with me too!",
+  "Hope this made your day a little brighter. 💗"
+];
+const STORAGE_KEY = "surprise_game_state_v3";
+const LEGACY_KEY = "surprise_game_history_v2";
+const $ = id => document.getElementById(id);
+const motionReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* ================================================================
-   STORAGE & STATE
+   ORIGINAL AUDIO — music-box loop and effects, generated locally.
+   No recordings, external music, libraries or network audio requests.
+   Audio starts only after a user gesture (mobile browser requirement).
    ================================================================ */
-const STORAGE_KEY = "surprise_game_history_v2"; 
-let wonGifts = [];
+const SOUND_KEY="surprise_game_sound_v1";
+const AudioCtor=window.AudioContext||window.webkitAudioContext;
+let soundOn=true;
+try{soundOn=localStorage.getItem(SOUND_KEY)!=="off";}catch(e){}
+let audio=null, master=null, musicBus=null, effectsBus=null;
+let musicTimer=null, nextBeat=0, beatIndex=0;
+const BEAT=.46;
+// Original eight-bar music-box melody with a gentle broken-chord accompaniment.
+const MELODY=[76,79,81,79,74,76,72,null, 74,77,79,77,72,74,71,null, 72,76,79,81,79,76,74,null, 74,77,76,72,71,74,72,null];
+const CHORDS=[[48,55,60,64],[45,52,57,60],[41,48,53,57],[43,50,55,59],[48,55,60,64],[45,52,57,60],[41,48,53,57],[43,50,55,60]];
+function updateSoundUI(){
+  const btn=$("soundToggle");btn.setAttribute("aria-pressed",String(soundOn));
+  btn.setAttribute("aria-label",soundOn?"Mute music and sound effects":"Enable music and sound effects");
+  $("soundLabel").textContent=soundOn?"Sound on":"Sound off";
+  $("soundWaves").style.display=soundOn?"":"none";
+  $("soundSlash").style.display=soundOn?"none":"";
+}
+function tone(note,when,duration,volume,bus,type="sine"){
+  if(!audio||!bus) return;
+  const osc=audio.createOscillator(), gain=audio.createGain();
+  osc.type=type;osc.frequency.value=440*Math.pow(2,(note-69)/12);
+  gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(Math.max(volume,.0002),when+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+  osc.connect(gain);gain.connect(bus);osc.start(when);osc.stop(when+duration+.025);
+  osc.onended=()=>{osc.disconnect();gain.disconnect();};
+}
+function musicBeat(){
+  if(!audio||audio.state!=="running"||!soundOn||document.hidden) return;
+  if(nextBeat<audio.currentTime-.25) nextBeat=audio.currentTime+.04;
+  while(nextBeat<audio.currentTime+.15){
+    const i=beatIndex%MELODY.length, chord=CHORDS[Math.floor(i/4)], note=MELODY[i];
+    tone(chord[i%4],nextBeat,.67,.085,musicBus,"sine");
+    if(note!==null){tone(note,nextBeat,.74,.105,musicBus,"sine");tone(note+12,nextBeat,.30,.014,musicBus,"sine");}
+    nextBeat+=BEAT;beatIndex++;
+  }
+}
+function startMusic(){
+  if(musicTimer!==null||!audio||audio.state!=="running"||!soundOn||document.hidden)return;
+  nextBeat=audio.currentTime+.05;musicBeat();musicTimer=setInterval(musicBeat,75);
+}
+function stopMusic(){if(musicTimer!==null){clearInterval(musicTimer);musicTimer=null;}}
+function ensureAudio(){
+  if(!soundOn||!AudioCtor||document.hidden)return;
+  try{
+    if(!audio){
+      audio=new AudioCtor();master=audio.createGain();musicBus=audio.createGain();effectsBus=audio.createGain();
+      master.gain.value=.7;musicBus.gain.value=.24;effectsBus.gain.value=.48;
+      musicBus.connect(master);effectsBus.connect(master);master.connect(audio.destination);
+      audio.onstatechange=()=>{if(audio.state==="running")startMusic();else stopMusic();};
+    }
+    master.gain.setTargetAtTime(.7,audio.currentTime,.03);
+    if(audio.state!=="running")audio.resume().then(startMusic).catch(()=>{});else startMusic();
+  }catch(e){console.warn("Audio unavailable",e);}
+}
+function soundEffect(kind){
+  if(!soundOn||!audio||document.hidden)return;
+  const t=audio.currentTime+.025;
+  const sequence=(notes,spacing,duration=.35,volume=.12)=>notes.forEach((n,i)=>tone(n,t+i*spacing,duration,volume,effectsBus,"sine"));
+  try{
+    switch(kind){
+      case "tap":sequence([81],.05,.11,.055);break;
+      case "letter":sequence([72,76,79,84],.09,.5,.12);break;
+      case "open":sequence([67,72,76,79,84,88],.115,.50,.12);break;
+      case "reveal":sequence([84,88,91,96],.085,.62,.11);break;
+      case "correct":sequence([76,79,84],.09,.48,.10);break;
+      case "retry":sequence([74,71],.10,.23,.065);break;
+      case "spin":{
+        if(motionReduced){sequence([72,79,84],.09);break;}
+        let offset=0;
+        for(let i=0;i<22;i++){tone(83+(i%2),t+offset,.065,.055,effectsBus,"triangle");offset+=.055+i*.008;}
+        break;
+      }
+      case "confirm":sequence([72,76,79,84,88,84,91],.12,.72,.14);break;
+    }
+  }catch(e){console.warn("Sound effect unavailable",e);}
+}
+function initSound(){
+  if(!AudioCtor){$("soundToggle").hidden=true;return;}
+  updateSoundUI();
+  // Capture the first real interaction, before the game click handler runs.
+  document.addEventListener("click",e=>{
+    const btn=e.target.closest?.("button");if(!btn||btn.id==="soundToggle"||btn.disabled)return;
+    ensureAudio();
+    if(!["openLetterBtn","letterHint","spinBtn","confirmGiftBtn"].includes(btn.id)&&!btn.classList.contains("gift")&&!btn.closest("#quizOptions"))soundEffect("tap");
+  },true);
+  $("soundToggle").addEventListener("click",()=>{
+    soundOn=!soundOn;try{localStorage.setItem(SOUND_KEY,soundOn?"on":"off");}catch(e){}
+    updateSoundUI();
+    if(soundOn){ensureAudio();soundEffect("tap");}
+    else{stopMusic();if(audio&&master)master.gain.setTargetAtTime(0,audio.currentTime,.015);}
+  });
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){stopMusic();if(audio&&master)master.gain.setTargetAtTime(0,audio.currentTime,.015);if(audio)audio.suspend().catch(()=>{});}
+    else if(audio&&soundOn)ensureAudio();
+  });
+}
+
+let state = null;
+let storageOK = true;
 let gameLocked = false;
+let notificationInFlight = false;
 
-function loadHistory(){
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch(e) { return []; }
-}
-
-function saveHistory() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(wonGifts)); } catch(e) {}
-}
-
-/* ================================================================
-   UTILITIES
-   ================================================================ */
 function shuffle(arr){
   const a = arr.slice();
   for(let i = a.length - 1; i > 0; i--){
@@ -337,18 +596,77 @@ function shuffle(arr){
   return a;
 }
 function randomFrom(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
-function formatDate(iso){
-  const d = iso ? new Date(iso) : new Date();
-  return d.toLocaleDateString(undefined, { year:"numeric", month:"long", day:"numeric" });
+function formatDate(iso){ return new Date(iso).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}); }
+function newId(){ return globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+"-"+Math.random().toString(36).slice(2); }
+function detail(gift){ return GIFT_DETAILS[CONFIG.GIFTS.indexOf(gift)] || ["🎁",[]]; }
+function freshState(){
+  return {version:3, id:newId(), rev:0, stage:"welcome", boxes:[], wheel:[], reveals:[], selected:null, preference:"", note:"", final:null};
 }
-
+function validState(s){
+  const counts={welcome:0,letter:0,boxes:0,firstReveal:1,challenge:1,wheel:1,secondReveal:2,choose:2,complete:2};
+  if(!s || s.version!==3 || typeof s.id!=="string" || !Number.isInteger(s.rev) || !Object.hasOwn(counts,s.stage) || !Array.isArray(s.reveals) || s.reveals.length!==counts[s.stage]) return false;
+  if(!s.reveals.every(r=>r && typeof r.gift==="string" && typeof r.time==="string") || new Set(s.reveals.map(r=>r.gift)).size!==s.reveals.length) return false;
+  if(!Array.isArray(s.boxes) || !Array.isArray(s.wheel)) return false;
+  if(s.stage==="boxes" && (s.boxes.length!==CONFIG.GIFTS.length || new Set(s.boxes).size!==s.boxes.length || !s.boxes.every(g=>CONFIG.GIFTS.includes(g)))) return false;
+  if(s.stage==="wheel" && (s.wheel.length!==CONFIG.GIFTS.length-1 || new Set(s.wheel).size!==s.wheel.length || !s.wheel.every(g=>CONFIG.GIFTS.includes(g)&&g!==s.reveals[0].gift))) return false;
+  if(s.stage==="complete" && (!s.final || !s.reveals.some(r=>r.gift===s.final.gift) || !["sending","sent","failed"].includes(s.final.status))) return false;
+  return true;
+}
+function blockStorage(message){
+  storageOK=false; gameLocked=true;
+  if(message) $("blockedMessage").textContent=message;
+  showScreen("screenBlocked");
+}
+function persist(next){
+  if(!storageOK) return false;
+  try { localStorage.setItem(STORAGE_KEY,JSON.stringify(next)); state=next; return true; }
+  catch(e){ console.warn("Game storage unavailable",e); blockStorage(); return false; }
+}
+function readStored(){
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(raw===null) throw new Error("Missing game state");
+  const s=JSON.parse(raw);
+  if(!validState(s)) throw new Error("Invalid game state");
+  return s;
+}
+function loadState(){
+  try {
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(raw!==null){ state=readStored(); return true; }
+    const next=freshState();
+    // Preserve progress made on the original version instead of allowing a fresh game.
+    const legacyRaw=localStorage.getItem(LEGACY_KEY);
+    if(legacyRaw!==null){
+      const old=JSON.parse(legacyRaw);
+      if(!Array.isArray(old) || old.length>2 || !old.every(r=>r && typeof r.gift==="string" && typeof r.time==="string")) throw new Error("Invalid previous game history");
+      next.reveals=old.map(r=>({gift:r.gift,time:r.time,message:SWEET_MESSAGES[0]}));
+      if(new Set(next.reveals.map(r=>r.gift)).size!==next.reveals.length) throw new Error("Invalid previous gift history");
+      next.stage=old.length===2?"choose":old.length===1?"firstReveal":"welcome";
+    }
+    return persist(next);
+  } catch(e){ console.warn(e); blockStorage(); return false; }
+}
+// Re-read storage before every action. A stale tab must not overwrite newer progress.
+function update(expected, change){
+  if(!storageOK) return false;
+  try {
+    const latest=readStored();
+    if(latest.rev!==state.rev || latest.id!==state.id || latest.stage!==expected){ state=latest; render(); return false; }
+    const next=JSON.parse(JSON.stringify(latest));
+    change(next); next.rev++;
+    if(!validState(next)) throw new Error("Invalid transition");
+    return persist(next);
+  } catch(e){ console.warn(e); blockStorage(); return false; }
+}
+function available(s=state){ return CONFIG.GIFTS.filter(g=>!s.reveals.some(r=>r.gift===g)); }
+function newReveal(gift){ return {gift,time:new Date().toISOString(),message:randomFrom(SWEET_MESSAGES)}; }
 /* ================================================================
    BACKGROUND EFFECTS (Hearts & Confetti)
    ================================================================ */
 (function initHearts(){
   const bg = document.getElementById("heartsBg");
   const glyphs = ["♥", "❤", "♡", "💗", "💕"];
-  const count = window.innerWidth < 500 ? 14 : 20;
+  const count = motionReduced ? 0 : window.innerWidth < 500 ? 9 : 16;
   for(let i = 0; i < count; i++){
     const el = document.createElement("span");
     el.className = "heart-particle";
@@ -369,7 +687,7 @@ let particles = [];
 let rafId = null;
 
 function resizeCanvas(){
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 540 ? 1.5 : 2);
   canvas.width = window.innerWidth * dpr;
   canvas.height = window.innerHeight * dpr;
   canvas.style.width = window.innerWidth + "px";
@@ -418,171 +736,181 @@ function loopConfetti(){
 }
 
 /* ================================================================
-   CORE LOGIC
+   GAME FLOW — one session, two distinct options, one final claim
    ================================================================ */
 function showScreen(id){
-  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-  const target = document.getElementById(id);
-  if(target) target.classList.add("active");
-  window.scrollTo({ top: 0, behavior: "instant" });
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo(0,0);
 }
-
-function getAvailableGifts() {
-  return CONFIG.GIFTS.filter(g => !wonGifts.some(w => w.gift === g));
+function openLetterView(){
+  $("letterHint").hidden=true;
+  $("letterTapArea").classList.add("opened");
+  $("openLetterBtn").classList.add("open");
+  $("openLetterBtn").disabled=true;
+  $("welcomeText").hidden=true;
+  $("letterContent").hidden=false;
 }
-
+function celebrate(n=130){ if(!motionReduced) burstConfetti(window.innerWidth < 540 ? Math.ceil(n*.55) : n); }
+const WRAPS=[
+  ["#ffd9e5","#ffa5c0","none"], ["#fbe3d0","#e9b486","radial-gradient(#fff 15%,transparent 17%) 0 0/14px 14px"],
+  ["#e9d9fb","#bfa0df","repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 12px)"],
+  ["#fbdfe3","#e995ad","radial-gradient(#fff 15%,transparent 17%) 0 0/12px 12px"],
+  ["#dff0ed","#a0c9c4","repeating-linear-gradient(-45deg,#fff 0 2px,transparent 2px 12px)"],
+  ["#fff0c9","#e8c17c","none"], ["#f7d4e7","#e7a0c4","repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 15px)"],
+  ["#e0e9ff","#a5b8ec","radial-gradient(#fff 15%,transparent 17%) 0 0/12px 12px"],
+  ["#ffe4d8","#f0ae99","repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 14px)"], ["#fff0f4","#e5a9bc","none"]
+];
 function buildGiftGrid(){
-  const giftGrid = document.getElementById("giftGrid");
-  giftGrid.innerHTML = "";
-  giftGrid.classList.remove("dimmed"); // FIX: Removes the blur when rebuilding the grid!
-  gameLocked = false;
-  
-  const available = getAvailableGifts();
-  
-  // Update titles and round badge
-  const roundBadge = document.getElementById("roundBadge");
-  roundBadge.textContent = `Round ${wonGifts.length + 1} of 2`;
-  document.getElementById("gameTitle").textContent = wonGifts.length === 0 ? "Tap the one that calls to you" : "Pick your second gift";
-  document.getElementById("gameSub").textContent = `Choose wisely from the remaining ${available.length} gifts!`;
-
-  const shuffledGifts = shuffle(available);
-
-  shuffledGifts.forEach((giftName, index) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "gift";
-    btn.setAttribute("aria-label", "Gift box " + (index + 1));
-    btn.style.animationDelay = (index * 55) + "ms";
-    btn.innerHTML = `<span class="gift-box"><span class="gift-lid"></span><span class="gift-ribbon"></span><span class="gift-bow"><i></i></span></span>`;
-    
-    btn.addEventListener("click", () => pickGift(btn, giftName));
-    giftGrid.appendChild(btn);
+  const grid=$("giftGrid"); grid.replaceChildren(); grid.classList.remove("dimmed");
+  state.boxes.forEach((gift,index)=>{
+    const btn=document.createElement("button"); btn.type="button"; btn.className="gift";
+    btn.setAttribute("aria-label",`Gift box ${index+1}`);
+    const [light,dark,pattern]=WRAPS[index%WRAPS.length];
+    btn.style.setProperty("--wrap-light",light); btn.style.setProperty("--wrap-dark",dark); btn.style.setProperty("--pattern",pattern);
+    btn.style.animationDelay=`${index*55}ms`;
+    btn.innerHTML='<span class="gift-box"><span class="gift-pattern"></span><span class="gift-lid"></span><span class="gift-ribbon"></span><span class="gift-bow"><i></i></span></span>';
+    btn.addEventListener("click",()=>pickBox(btn,index)); grid.append(btn);
   });
 }
-
-function pickGift(button, giftName){
-  if(gameLocked) return;
-  gameLocked = true;
-  document.querySelectorAll(".gift").forEach(b => b.disabled = true);
-  
-  button.parentElement.classList.add("dimmed");
-  button.classList.add("picked");
-
-  const result = {
-    gift: giftName,
-    time: new Date().toISOString(),
-    localTime: new Date().toLocaleString(),
-    notificationStatus: "pending"
-  };
-  
-  wonGifts.push(result);
-  saveHistory();
-
-  const status = document.getElementById("notificationStatus");
-  status.textContent = "Sending your win notification…";
-  
-  try {
-    const workerUrl = new URL(CONFIG.CLOUDFLARE_WORKER_URL);
-    if(workerUrl.protocol !== "https:" || workerUrl.hostname === "discord.com") throw new Error("Invalid URL");
-
-    fetch(workerUrl.href, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: CONFIG.HER_NAME,
-        gift: result.gift,
-        time: result.time,
-        localTime: result.localTime 
-      })
-    }).then(async res => {
-      if(!res.ok) throw new Error(`HTTP ${res.status}`);
-      result.notificationStatus = "sent";
-      saveHistory();
-      status.textContent = "Your win notification was sent successfully.";
-    }).catch(err => {
-      console.warn("Notification failed:", err);
-      result.notificationStatus = "failed";
-      saveHistory();
-      status.textContent = "Your win was saved, but its notification could not be sent.";
-    });
-  } catch(err) {
-    result.notificationStatus = "failed";
-    saveHistory();
-    status.textContent = "The notification service is not configured correctly.";
-  }
-
-  setTimeout(() => showWinScreen(result, false), 950);
+function pickBox(btn,index){
+  if(gameLocked || state.stage!=="boxes") return;
+  // Commit the reveal before playing the animation, so refresh can't reroll it.
+  if(!update("boxes",s=>{s.reveals.push(newReveal(s.boxes[index]));s.stage="firstReveal";})) return;
+  soundEffect("open");
+  gameLocked=true; $("giftGrid").querySelectorAll("button").forEach(b=>b.disabled=true);
+  $("giftGrid").classList.add("dimmed");btn.classList.add("picked");
+  const rev=state.rev;
+  setTimeout(()=>{if(state.rev===rev){render();soundEffect("reveal");celebrate();}},motionReduced?0:950);
 }
-
-function showWinScreen(result, isReturnVisit){
+function renderReveal(){
+  const r=state.reveals.at(-1); const first=state.stage==="firstReveal";
+  $("revealEmoji").textContent=detail(r.gift)[0]; $("revealKicker").textContent=first?"Gift option 01":"Gift option 02";
+  $("winGift").textContent=r.gift; $("winMsg").textContent=r.message||SWEET_MESSAGES[0]; $("winDate").textContent=formatDate(r.time);
+  $("revealNextBtn").textContent=first?"Unlock the next round ✨":"Choose my favourite gift 💝";
   showScreen("screenWin");
-
-  document.getElementById("winGift").textContent = result.gift;
-  document.getElementById("winDate").textContent = formatDate(result.time);
-  
-  const status = document.getElementById("notificationStatus");
-  if(result.notificationStatus === "sent") status.textContent = "Your win notification was sent successfully.";
-  else if(result.notificationStatus === "failed") status.textContent = "Your win was saved, but its notification could not be sent.";
-  else status.textContent = "Your win notification is being sent…";
-
-  // Handle Play Again button logic (Strictly 2 plays)
-  const availableCount = getAvailableGifts().length;
-  const playAgainBtn = document.getElementById("playAgainBtn");
-  const winMsg = document.getElementById("winMsg");
-  
-  if (wonGifts.length === 1 && availableCount > 0) {
-    playAgainBtn.style.display = "inline-block";
-    playAgainBtn.textContent = `Unlock your 2nd gift 🔒`;
-    winMsg.textContent = randomFrom(SWEET_MESSAGES);
-  } else if (wonGifts.length >= 2) {
-    playAgainBtn.style.display = "none";
-    winMsg.textContent = "You've unlocked two beautiful gifts! I hope they make you smile. 🥰";
-  } else {
-    playAgainBtn.style.display = "none";
-    winMsg.textContent = randomFrom(SWEET_MESSAGES);
+}
+function buildQuiz(){
+  $("quizQuestion").textContent=CONFIG.QUIZ.question; $("quizFeedback").textContent="";
+  $("quizOptions").replaceChildren();
+  CONFIG.QUIZ.options.forEach((text,i)=>{
+    const btn=document.createElement("button");btn.type="button";btn.className="option-btn";btn.textContent=text;
+    btn.addEventListener("click",()=>{
+      if(gameLocked || state.stage!=="challenge") return;
+      if(i!==CONFIG.QUIZ.correct){$("quizFeedback").textContent="Hehe, not quite. Try again! 😂";soundEffect("retry");return;}
+      if(update("challenge",s=>{s.wheel=shuffle(available(s));s.stage="wheel";})){render();soundEffect("correct");celebrate(70);}
+    });$("quizOptions").append(btn);
+  });
+}
+const WHEEL_COLORS=["#ffd5e4","#fae4c6","#ebd9f4","#f9bbc9","#e2efeb","#f7dca8","#efc8df","#dce6fa","#ffe0d0"];
+function buildWheel(){
+  const wheel=$("wheel"),n=state.wheel.length,step=360/n;
+  wheel.replaceChildren(); wheel.style.transform="rotate(0deg)";
+  wheel.style.background=`conic-gradient(${state.wheel.map((_,i)=>`${WHEEL_COLORS[i%WHEEL_COLORS.length]} ${i*step}deg ${(i+1)*step}deg`).join(",")})`;
+  state.wheel.forEach((_,i)=>{
+    const label=document.createElement("span");label.className="wheel-label";label.textContent=String(i+1);
+    const angle=(i+.5)*step;label.style.setProperty("--angle",`${angle}deg`);label.style.setProperty("--counter",`${-angle}deg`);
+    label.style.setProperty("--distance",`calc(-1 * min(25vw,105px))`);wheel.append(label);
+  });
+  $("spinBtn").disabled=false;
+}
+function spinWheel(){
+  if(gameLocked || state.stage!=="wheel") return;
+  const n=state.wheel.length; const index=Math.floor(Math.random()*n);
+  if(!update("wheel",s=>{s.reveals.push(newReveal(s.wheel[index]));s.stage="secondReveal";})) return;
+  soundEffect("spin");
+  gameLocked=true;$("spinBtn").disabled=true;
+  const angle=(index+.5)*360/n;
+  $("wheel").style.transform=`rotate(${360*5+360-angle}deg)`;
+  const rev=state.rev;
+  setTimeout(()=>{if(state.rev===rev){render();soundEffect("reveal");celebrate(170);}},motionReduced?0:3300);
+}
+function buildChoices(){
+  $("choiceGrid").replaceChildren();
+  state.reveals.forEach((r,i)=>{
+    const btn=document.createElement("button");btn.type="button";btn.className="choice-card";btn.setAttribute("aria-pressed",String(state.selected===r.gift));
+    const small=document.createElement("small");small.textContent=`OPTION 0${i+1}`;
+    const emoji=document.createElement("span");emoji.className="choice-icon";emoji.textContent=detail(r.gift)[0];
+    const name=document.createElement("strong");name.textContent=r.gift;
+    const status=document.createElement("small");status.textContent=state.selected===r.gift?"✓ Selected":"Tap to select";
+    btn.append(small,emoji,name,status);
+    btn.addEventListener("click",()=>{
+      if(state.selected===r.gift) return;
+      if(update("choose",s=>{s.selected=r.gift;s.preference="";s.note="";})) buildChoices();
+    });$("choiceGrid").append(btn);
+  });
+  const selected=state.reveals.some(r=>r.gift===state.selected);
+  $("preferenceCard").hidden=!selected;$("confirmGiftBtn").disabled=!selected;
+  $("preferenceOptions").replaceChildren();$("giftNote").value=state.note||"";
+  if(!selected) return;
+  const wrap=document.createElement("div");wrap.className="preference-options";
+  detail(state.selected)[1].forEach(p=>{
+    const btn=document.createElement("button");btn.type="button";btn.className="option-btn";btn.textContent=p;btn.setAttribute("aria-pressed",String(state.preference===p));
+    btn.addEventListener("click",()=>{
+      if(update("choose",s=>{s.preference=s.preference===p?"":p;})) buildChoices();
+    });wrap.append(btn);
+  });$("preferenceOptions").append(wrap);
+}
+function preferenceText(f){return [f.preference,f.note].filter(Boolean).join(" · ");}
+function confirmGift(){
+  if(gameLocked || state.stage!=="choose" || !state.reveals.some(r=>r.gift===state.selected)) return;
+  if(!update("choose",s=>{
+    const now=new Date();
+    s.final={gift:s.selected,preference:s.preference,note:s.note.trim(),time:now.toISOString(),localTime:now.toLocaleString(),claimId:s.id,status:"sending"};s.stage="complete";
+  })) return;
+  // A confirmed game stays complete even if the network request fails.
+  notificationInFlight=true;render();soundEffect("confirm");celebrate(190);sendNotification();
+}
+function renderFinal(){
+  const f=state.final;
+  $("finalGift").textContent=f.gift;$("finalPreference").textContent=preferenceText(f);
+  $("finalDate").textContent=formatDate(f.time);$("claimCode").textContent=`Claim ID: ${f.claimId}`;
+  $("notificationStatus").textContent=f.status==="sent"?"Your final choice was sent successfully. 💌":notificationInFlight?"Sending your final choice…":f.status==="sending"?"The previous send may have been interrupted. Your gift is saved; retry only if needed.":"Your gift is saved, but the notification could not be confirmed. You can retry sending the same choice.";
+  $("retryNotificationBtn").hidden=f.status==="sent"||notificationInFlight;
+  showScreen("screenFinal");
+}
+async function sendNotification(){
+  const f=state.final;const claim=f.claimId;
+  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
+  try{
+    const url=new URL(CONFIG.CLOUDFLARE_WORKER_URL);
+    if(url.protocol!=="https:"||url.hostname==="discord.com") throw new Error("Invalid Worker URL");
+    // Keep the existing payload contract; preferences are included in the gift field.
+    const pref=preferenceText(f);
+    const res=await fetch(url.href,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:CONFIG.HER_NAME,gift:pref?`${f.gift} — Preferences: ${pref}`:f.gift,time:f.time,localTime:f.localTime}),keepalive:true,signal:controller.signal});
+    if(!res.ok) throw new Error(`HTTP ${res.status}`);
+    finishNotification(claim,"sent");
+  }catch(e){console.warn("Notification failed or unconfirmed",e);finishNotification(claim,"failed");}
+  finally{clearTimeout(timeout);notificationInFlight=false;if(storageOK&&state.stage==="complete") renderFinal();}
+}
+function finishNotification(claim,status){
+  if(!storageOK) return;
+  try{
+    const latest=readStored();
+    if(latest.stage!=="complete"||latest.final.claimId!==claim) return;
+    if(latest.final.status==="sent") {state=latest;return;}
+    latest.final.status=status;latest.rev++;persist(latest);
+  }catch(e){console.warn(e);blockStorage();}
+}
+function retryNotification(){
+  if(notificationInFlight||state.stage!=="complete"||state.final.status==="sent") return;
+  if(!update("complete",s=>{s.final.status="sending";})) return;
+  notificationInFlight=true;renderFinal();sendNotification();
+}
+function render(){
+  if(!storageOK||!state) return;
+  gameLocked=false;
+  switch(state.stage){
+    case "welcome":showScreen("screenWelcome");break;
+    case "letter":openLetterView();showScreen("screenWelcome");break;
+    case "boxes":buildGiftGrid();showScreen("screenGame");break;
+    case "firstReveal":case "secondReveal":renderReveal();break;
+    case "challenge":buildQuiz();showScreen("screenChallenge");break;
+    case "wheel":buildWheel();showScreen("screenWheel");break;
+    case "choose":buildChoices();showScreen("screenChoose");break;
+    case "complete":gameLocked=true;renderFinal();break;
   }
-
-  if(!isReturnVisit) {
-    setTimeout(() => burstConfetti(170), 180);
-    setTimeout(() => burstConfetti(90), 700);
-  } else {
-    setTimeout(() => burstConfetti(60), 180);
-  }
 }
-
-/* ================================================================
-   PASSWORD MODAL LOGIC
-   ================================================================ */
-function openPasswordModal() {
-  const modal = document.getElementById("passwordModal");
-  const input = document.getElementById("passwordInput");
-  const error = document.getElementById("passwordError");
-  
-  modal.classList.add("active");
-  input.value = "";
-  error.style.display = "none";
-  setTimeout(() => input.focus(), 100);
-}
-
-function closePasswordModal() {
-  document.getElementById("passwordModal").classList.remove("active");
-}
-
-function verifyPassword() {
-  const input = document.getElementById("passwordInput").value;
-  const error = document.getElementById("passwordError");
-  
-  if (input === CONFIG.SECRET_PASSWORD) {
-    closePasswordModal();
-    buildGiftGrid();
-    showScreen("screenGame");
-  } else {
-    error.style.display = "block";
-    document.getElementById("passwordInput").value = "";
-    document.getElementById("passwordInput").focus();
-  }
-}
-
 /* ================================================================
    COUPON DOWNLOAD
    ================================================================ */
@@ -628,7 +956,7 @@ function downloadCoupon(result){
   const div = ctx.createLinearGradient(260, 0, 940, 0); div.addColorStop(0, "rgba(217,168,108,0)"); div.addColorStop(.5, "#d9a86c"); div.addColorStop(1, "rgba(217,168,108,0)");
   ctx.fillStyle = div; ctx.fillRect(260, 550, 680, 3);
   
-  ctx.fillStyle = "#8a6371"; ctx.font = "32px Arial, sans-serif"; ctx.fillText("This coupon is good for:", 600, 660);
+  ctx.fillStyle = "#8a6371"; ctx.font = "32px Arial, sans-serif"; ctx.fillText(`${CONFIG.HER_NAME}, this coupon is good for one gift:`, 600, 660);
   
   roundedRect(160, 710, 880, 300, 28);
   const giftBg = ctx.createLinearGradient(160, 710, 1040, 1010); giftBg.addColorStop(0, "#fff0f5"); giftBg.addColorStop(1, "#ffe1eb");
@@ -641,8 +969,10 @@ function downloadCoupon(result){
   const lineH = fontSize * 1.3; const firstY = 860 - ((lines.length - 1) * lineH) / 2;
   lines.forEach((l, i) => ctx.fillText(l, 600, firstY + i * lineH, 800));
   
-  ctx.fillStyle = "#8a6371"; ctx.font = "30px Arial, sans-serif"; ctx.fillText("A little reminder that you are so, so loved. ❤️", 600, 1110, 900);
-  ctx.fillStyle = "#c98a7a"; ctx.font = "700 22px Arial, sans-serif"; ctx.fillText(`W O N  O N  ${formatDate(result.time).toUpperCase()}`, 600, 1260);
+  ctx.fillStyle = "#8a6371"; ctx.font = "30px Arial, sans-serif"; ctx.fillText("A little reminder that you make ordinary days better. ❤️", 600, 1085, 900);
+  ctx.font = "24px Arial, sans-serif"; ctx.fillText(preferenceText(result), 600, 1140, 850);
+  ctx.font = "20px Arial, sans-serif"; ctx.fillText(`Claim ID: ${result.claimId}`, 600, 1190, 850);
+  ctx.fillStyle = "#c98a7a"; ctx.font = "700 22px Arial, sans-serif"; ctx.fillText(`C O N F I R M E D  O N  ${formatDate(result.time).toUpperCase()}`, 600, 1260);
 
   canvas.toBlob(file => {
     if(!file) return;
@@ -653,40 +983,31 @@ function downloadCoupon(result){
 }
 
 /* ================================================================
-   BOOT
+   BOOT & EVENTS
    ================================================================ */
 (function init(){
-  wonGifts = loadHistory();
-
-  document.getElementById("startBtn").addEventListener("click", () => {
-    if (wonGifts.length === 0) {
-      buildGiftGrid();
-      showScreen("screenGame");
-    } else if (wonGifts.length === 1) {
-      openPasswordModal(); // She gets her second chance
-    } else {
-      // She already used both plays
-      showWinScreen(wonGifts[wonGifts.length - 1], true);
-    }
+  initSound();
+  const openLetter=()=>{if(update("welcome",s=>{s.stage="letter";})){soundEffect("letter");render();}};
+  $("openLetterBtn").addEventListener("click",openLetter);
+  $("letterHint").addEventListener("click",openLetter);
+  $("startBtn").addEventListener("click",()=>{if(update("letter",s=>{s.boxes=shuffle(CONFIG.GIFTS);s.stage="boxes";})) render();});
+  $("revealNextBtn").addEventListener("click",()=>{
+    const stage=state.stage;
+    if(stage!=="firstReveal"&&stage!=="secondReveal") return;
+    if(update(stage,s=>{s.stage=stage==="firstReveal"?"challenge":"choose";})) render();
   });
-
-  document.getElementById("downloadCouponBtn").addEventListener("click", () => {
-    downloadCoupon(wonGifts[wonGifts.length - 1]);
+  $("spinBtn").addEventListener("click",spinWheel);
+  $("giftNote").addEventListener("input",e=>{const value=e.target.value.slice(0,160);update("choose",s=>{s.note=value;});});
+  $("confirmGiftBtn").addEventListener("click",confirmGift);
+  $("retryNotificationBtn").addEventListener("click",retryNotification);
+  $("downloadCouponBtn").addEventListener("click",()=>{if(state?.stage==="complete") downloadCoupon(state.final);});
+  window.addEventListener("storage",e=>{
+    if(!storageOK||(e.key!==STORAGE_KEY&&e.key!==null)) return;
+    try{state=readStored();render();}catch(err){blockStorage();}
   });
-
-  document.getElementById("playAgainBtn").addEventListener("click", openPasswordModal);
-  document.getElementById("cancelPasswordBtn").addEventListener("click", closePasswordModal);
-  document.getElementById("confirmPasswordBtn").addEventListener("click", verifyPassword);
-  document.getElementById("passwordInput").addEventListener("keypress", (e) => { if(e.key === "Enter") verifyPassword(); });
-  document.getElementById("passwordModal").addEventListener("click", (e) => { if(e.target === document.getElementById("passwordModal")) closePasswordModal(); });
-
-  // If she has won gifts, show the last win screen immediately on refresh
-  if (wonGifts.length > 0) {
-    gameLocked = true;
-    const latestWin = wonGifts[wonGifts.length - 1];
-    showWinScreen(latestWin, true);
-  }
+  if(loadState()) render();
 })();
+
 </script>
 </body>
 </html>
